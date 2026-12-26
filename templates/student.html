@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALIET Bus Tracker</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1>Real-Time College Bus Tracking System</h1>
+Andhra Loyola Institute of Engineering and Technology</header>
+<main>
+<a href="/logout"><button type="button">Log out</button></a>
+<label for="bus">Your bus number</label><select id="bus"></select>
+<p id="status" aria-live="polite">Loading…</p>
+<div id="map"></div>
+<h2>Route and arrival times</h2>
+<ol id="stops"></ol>
+</main>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/static/student.js"></script>
+</body>
+</html>

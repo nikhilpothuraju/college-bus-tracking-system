@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Driver: share location</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1>Driver location sharing</h1></header>
+<main>
+<a href="/logout"><button type="button">Log out</button></a>
+<label for="bus">Bus number</label><input id="bus" type="number" inputmode="numeric">
+<label for="pin">Driver PIN</label><input id="pin" type="password">
+<button id="toggle">Start sharing</button>
+<p id="status" aria-live="polite">Not sharing. Keep this page open with the screen on while driving.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let watch = null, last = 0;
+function stop(message) {
+  navigator.geolocation.clearWatch(watch);
+  watch = null;
+  $("toggle").textContent = "Start sharing";
+  $("status").textContent = message;
+}
+async function send({coords}) {
+  if (Date.now() - last < 4000) return;
+  last = Date.now();
+  try {
+    const res = await fetch(`/api/buses/${$("bus").value}/location`, {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({pin: $("pin").value, lat: coords.latitude,
+                            lng: coords.longitude, speed: coords.speed})});
+    if (watch === null) return;
+    if (res.status === 403) return stop("Wrong bus number or PIN");
+    $("status").textContent = res.ok ? "Sharing your location" : "Server error. Retrying…";
+  } catch { $("status").textContent = "No connection. Retrying…"; }
+}
+$("toggle").onclick = () => {
+  if (watch !== null) return stop("Sharing stopped");
+  last = 0;
+  $("status").textContent = "Finding your location…";
+  $("toggle").textContent = "Stop sharing";
+  watch = navigator.geolocation.watchPosition(send,
+    e => e.code === 1 ? stop("Allow location access, then try again")
+                      : $("status").textContent = "Waiting for GPS…",
+    {enableHighAccuracy: true});
+};
+</script>
+</body>
+</html>

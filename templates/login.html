@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login: ALIET Bus Tracker</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1>Real-Time College Bus Tracking System</h1>
+Andhra Loyola Institute of Engineering and Technology</header>
+<main style="max-width:400px">
+<h2>Log in</h2>
+<p id="status">{{ message }}</p>
+<form method="post">
+<label for="role">I am a</label>
+<select id="role" name="role"><option value="student">Student</option><option value="driver">Driver</option></select>
+<label for="username">Roll number / driver username</label>
+<input id="username" name="username" required>
+<label for="password">Password</label>
+<input id="password" name="password" type="password" required>
+<button name="action" value="login">Log in</button>
+<button name="action" value="register">Register as student</button>
+</form>
+</main>
+</body>
+</html>
